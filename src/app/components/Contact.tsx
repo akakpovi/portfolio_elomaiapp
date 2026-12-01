@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Mail, Github, CheckCircle, Shield, Clock, ArrowUpRight, Copy, Check, AlertCircle } from 'lucide-react';
+import { Mail, Github, Linkedin, CheckCircle, Shield, Clock, ArrowUpRight, Copy, Check, AlertCircle } from 'lucide-react';
 import { useLang, i18n, tx } from './i18n';
 import { SITE } from '../data/site';
 
@@ -132,10 +132,17 @@ export function Contact() {
             />
             <ContactCard
               icon={<ArrowUpRight size={17} />}
-              label="Freelancer"
-              value={SITE.freelancerHandle}
-              color="#10b981"
-              href={SITE.freelancer}
+              label="Upwork"
+              value="Ayi Elom Akakpovi"
+              color="#14a800"
+              href={SITE.upwork}
+            />
+            <ContactCard
+              icon={<Linkedin size={17} />}
+              label="LinkedIn"
+              value="ayi-elom-akakpovi"
+              color="#0a66c2"
+              href={SITE.linkedin}
             />
 
             <div
@@ -163,9 +170,11 @@ export function Contact() {
                 {tx(i18n.contact.freelancerHint, lang)}
               </p>
               <a
-                href={SITE.freelancer}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#platforms"
+                onClick={e => {
+                  e.preventDefault();
+                  document.getElementById('platforms')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[12.5px] font-semibold"
                 style={{
                   background: 'rgba(2, 8, 23, 0.55)',

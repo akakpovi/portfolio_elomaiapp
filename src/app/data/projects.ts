@@ -21,6 +21,10 @@ export interface Project {
   features: L[];
   architecture: L[];
   contribution: L;
+  /** Real screenshot of the running application, or a clearly labelled conceptual illustration. */
+  image?: string;
+  imageKind?: 'screenshot' | 'illustration';
+  imageAlt?: L;
   liveUrl?: string;
   repoUrl?: string;
   note?: L;
@@ -37,7 +41,14 @@ export const PROJECTS: Project[] = [
     monogram: 'AKA',
     accent: '#06b6d4',
     status: 'live',
-    stack: ['React', 'TypeScript', 'OmniRoute', 'PostgreSQL', 'Docker', 'AI API'],
+    image: '/projects/aka-ia.webp',
+    imageKind: 'screenshot',
+    imageAlt: {
+      en: 'Screenshot of the live AKA IA application: German dashboard with chat, tasks and notes modules',
+      fr: "Capture de l'application AKA IA en ligne : tableau de bord avec chat, tâches et notes",
+      de: 'Screenshot der laufenden AKA-IA-Anwendung: Dashboard mit Chat-, Aufgaben- und Notizmodulen',
+    },
+    stack: ['React', 'TypeScript', 'Django', 'OmniRoute', 'PostgreSQL', 'Docker'],
     liveUrl: 'https://appchat.elomaiapp.com/',
     summary: {
       en: 'A multi-model AI chat platform that gives users unified access to several AI models through one centralized gateway.',
@@ -86,6 +97,13 @@ export const PROJECTS: Project[] = [
     monogram: 'AHA',
     accent: '#8b5cf6',
     status: 'live',
+    image: '/projects/afro-haar.webp',
+    imageKind: 'screenshot',
+    imageAlt: {
+      en: 'Screenshot of the live Maison Ebène platform: hero section and the community feed with salon posts',
+      fr: 'Capture de la plateforme Maison Ebène en ligne : section principale et fil communautaire',
+      de: 'Screenshot der laufenden Maison-Ebène-Plattform: Hero-Bereich und Community-Feed',
+    },
     stack: ['React', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'JWT', 'Docker'],
     liveUrl: 'https://app.elomaiapp.com/',
     summary: {
@@ -134,6 +152,8 @@ export const PROJECTS: Project[] = [
     monogram: 'PRS',
     accent: '#10b981',
     status: 'development',
+    image: '/projects/presence.webp',
+    imageKind: 'illustration',
     stack: ['Django', 'DRF', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'Celery', 'Docker'],
     repoUrl: 'https://github.com/akakpovi/SaaS_Web_Application_digitale_presenz',
     summary: {
@@ -183,8 +203,10 @@ export const PROJECTS: Project[] = [
     name: 'EcoVision — Multimodal AI & RAG System',
     monogram: 'ECO',
     accent: '#22d3ee',
-    status: 'research',
-    stack: ['Python', 'Computer Vision', 'RAG', 'LLMs'],
+    status: 'academic',
+    image: '/projects/ecovision.webp',
+    imageKind: 'illustration',
+    stack: ['Python', 'Streamlit', 'LangChain', 'ChromaDB', 'CLIP', 'LLaVA'],
     summary: {
       en: 'A multimodal AI project combining environmental image analysis with retrieval of scientific knowledge.',
       fr: "Un projet d'IA multimodale combinant l'analyse d'images environnementales et la recherche de connaissances scientifiques.",
@@ -218,9 +240,9 @@ export const PROJECTS: Project[] = [
       de: 'Projektkonzeption, Bild-Pipeline, Retrieval-Schicht und Auswertung des Studienprojekts.',
     },
     note: {
-      en: 'Academic project (Master, Hochschule Worms). No public repository: the previously cited GitHub link returns 404.',
-      fr: "Projet académique (Master, Hochschule Worms). Pas de dépôt public : le lien GitHub cité précédemment renvoie une 404.",
-      de: 'Akademisches Projekt (Master, Hochschule Worms). Kein öffentliches Repository: der früher genannte GitHub-Link liefert 404.',
+      en: 'Academic project (Master, Hochschule Worms). The repository is private, so no public code link is shown.',
+      fr: "Projet académique (Master, Hochschule Worms). Le dépôt est privé : aucun lien public n'est affiché.",
+      de: 'Akademisches Projekt (Master, Hochschule Worms). Das Repository ist privat; es wird kein öffentlicher Code-Link angezeigt.',
     },
   },
   {
@@ -229,6 +251,8 @@ export const PROJECTS: Project[] = [
     monogram: 'THM',
     accent: '#f59e0b',
     status: 'research',
+    image: '/projects/thermal-yolo.webp',
+    imageKind: 'illustration',
     stack: ['Python', 'OpenCV', 'YOLO', 'Faster R-CNN', 'COCO', 'JSON'],
     summary: {
       en: 'A computer vision research project on object detection in thermal images using the FLIR dataset.',
@@ -274,8 +298,14 @@ export const PROJECTS: Project[] = [
     monogram: 'IAC',
     accent: '#6366f1',
     status: 'academic',
-    stack: ['Terraform', 'OpenTofu', 'AWS', 'OpenStack', 'CI/CD'],
-    repoUrl: 'https://gitlab.rlp.net/iac-schulung-projekt/infrastructure-as-code-schulung',
+    image: '/projects/iac-opentofu.webp',
+    imageKind: 'screenshot',
+    imageAlt: {
+      en: 'Terminal capture of an OpenTofu apply run deploying a fullstack application to an AWS EKS cluster, with the resulting load balancer addresses',
+      fr: "Capture du terminal lors d'un tofu apply déployant une application fullstack sur un cluster AWS EKS, avec les adresses du load balancer",
+      de: 'Terminal-Aufnahme eines OpenTofu-Apply-Laufs, der eine Fullstack-Anwendung auf einem AWS-EKS-Cluster bereitstellt, inklusive der Load-Balancer-Adressen',
+    },
+    stack: ['Terraform', 'OpenTofu', 'AWS', 'EKS', 'OpenStack', 'CI/CD'],
     summary: {
       en: 'A modular infrastructure automation code base built with Terraform and OpenTofu for AWS and OpenStack.',
       fr: 'Une base de code modulaire d’automatisation d’infrastructure avec Terraform et OpenTofu pour AWS et OpenStack.',
@@ -309,9 +339,9 @@ export const PROJECTS: Project[] = [
       de: 'Moduldesign, Provider-Konfiguration für AWS/OpenStack, CI-Pipeline und Dokumentation.',
     },
     note: {
-      en: 'Academic project carried out for a Fraunhofer IESE training module (Master, Hochschule Worms).',
-      fr: "Projet académique réalisé pour un module de formation du Fraunhofer IESE (Master, Hochschule Worms).",
-      de: 'Akademisches Projekt für ein Schulungsmodul des Fraunhofer IESE (Master, Hochschule Worms).',
+      en: 'Academic project carried out for a Fraunhofer IESE training module (Master, Hochschule Worms). The repository lives on the university GitLab and requires a login, so no public code link is shown.',
+      fr: "Projet académique réalisé pour un module de formation du Fraunhofer IESE (Master, Hochschule Worms). Le dépôt est hébergé sur le GitLab de l'université et nécessite une connexion : aucun lien public n'est affiché.",
+      de: 'Akademisches Projekt für ein Schulungsmodul des Fraunhofer IESE (Master, Hochschule Worms). Das Repository liegt im GitLab der Hochschule und erfordert eine Anmeldung; daher wird kein öffentlicher Code-Link angezeigt.',
     },
   },
   {
@@ -320,6 +350,8 @@ export const PROJECTS: Project[] = [
     monogram: 'OPS',
     accent: '#0ea5e9',
     status: 'prototype',
+    image: '/projects/local-operator.webp',
+    imageKind: 'illustration',
     stack: ['Ollama', 'Qwen2.5', 'LangGraph', 'Python', 'Docker'],
     summary: {
       en: 'A prototype of an autonomous local agent that inspects a machine, reports on it and can act on system tasks.',
@@ -365,6 +397,8 @@ export const PROJECTS: Project[] = [
     monogram: 'PAI',
     accent: '#a78bfa',
     status: 'development',
+    image: '/projects/private-ai.webp',
+    imageKind: 'illustration',
     stack: ['FastAPI', 'LangChain', 'RAG', 'pgvector', 'Docker', 'Ollama'],
     summary: {
       en: 'A self-hosted AI platform in development that lets an organisation use AI on its own infrastructure with its own documents.',
@@ -410,6 +444,8 @@ export const PROJECTS: Project[] = [
     monogram: 'SEC',
     accent: '#ef4444',
     status: 'prototype',
+    image: '/projects/security.webp',
+    imageKind: 'illustration',
     stack: ['Python', 'LangGraph', 'Mistral', 'Linux', 'Log Analysis'],
     summary: {
       en: 'A prototype assistant for security monitoring that summarises logs and prepares incident notes.',
@@ -454,7 +490,9 @@ export const PROJECTS: Project[] = [
     monogram: 'MTC',
     accent: '#14b8a6',
     status: 'open-source',
-    stack: ['Python', 'React', 'EXIF', 'PDF', 'Privacy'],
+    image: '/projects/metaclean.webp',
+    imageKind: 'illustration',
+    stack: ['Flutter', 'Dart', 'Material 3', 'EXIF', 'PDF', 'Python'],
     repoUrl: 'https://github.com/akakpovi/Meta_Clean',
     summary: {
       en: 'An application that removes sensitive metadata from files before they are shared, processing everything locally.',
@@ -462,9 +500,9 @@ export const PROJECTS: Project[] = [
       de: 'Eine Anwendung, die sensible Metadaten aus Dateien entfernt, bevor sie geteilt werden — vollständig lokal verarbeitet.',
     },
     overview: {
-      en: 'Photos and PDFs carry author names, device identifiers, GPS coordinates and timestamps that are rarely meant to be published. MetaClean inspects those properties and strips them, with the file never leaving the machine.',
-      fr: "Les photos et PDF transportent des noms d'auteur, identifiants d'appareil, coordonnées GPS et horodatages rarement destinés à la publication. MetaClean inspecte ces propriétés et les supprime, sans que le fichier quitte la machine.",
-      de: 'Fotos und PDFs enthalten Autorennamen, Gerätekennungen, GPS-Koordinaten und Zeitstempel, die selten veröffentlicht werden sollen. MetaClean prüft diese Eigenschaften und entfernt sie, ohne dass die Datei den Rechner verlässt.',
+      en: 'Photos and PDFs carry author names, device identifiers, GPS coordinates and timestamps that are rarely meant to be published. MetaClean is a mobile app (Flutter, Material 3) that inspects those properties, shows the risk of each one and strips them before a file is shared — the file never leaves the device.',
+      fr: "Les photos et PDF transportent des noms d'auteur, identifiants d'appareil, coordonnées GPS et horodatages rarement destinés à la publication. MetaClean est une application mobile (Flutter, Material 3) qui inspecte ces propriétés, en montre le risque et les supprime avant le partage — le fichier ne quitte jamais l'appareil.",
+      de: 'Fotos und PDFs enthalten Autorennamen, Gerätekennungen, GPS-Koordinaten und Zeitstempel, die selten veröffentlicht werden sollen. MetaClean ist eine mobile App (Flutter, Material 3), die diese Eigenschaften prüft, ihr Risiko anzeigt und sie vor dem Teilen entfernt — die Datei verlässt das Gerät nie.',
     },
     problem: {
       en: 'Removing metadata is tedious and most online tools require uploading the file to a third party — which defeats the purpose when the metadata is the sensitive part. MetaClean keeps the whole operation local.',
@@ -472,15 +510,18 @@ export const PROJECTS: Project[] = [
       de: 'Das Entfernen von Metadaten ist mühsam, und die meisten Online-Tools verlangen einen Upload zu Dritten — was den Zweck verfehlt, wenn gerade die Metadaten sensibel sind. MetaClean hält den Vorgang vollständig lokal.',
     },
     features: [
+      { en: 'Eight screens from onboarding to removal', fr: "Huit écrans, de l'onboarding à la suppression", de: 'Acht Screens vom Onboarding bis zur Entfernung' },
+      { en: 'Risk badges per metadata field', fr: 'Badges de risque par métadonnée', de: 'Risiko-Badges je Metadatenfeld' },
+      { en: 'Before/after comparison slider', fr: 'Comparateur avant/après', de: 'Vorher-Nachher-Vergleich' },
       { en: 'Inspection of file metadata before sharing', fr: 'Inspection des métadonnées avant partage', de: 'Prüfung der Datei-Metadaten vor dem Teilen' },
       { en: 'Removal of EXIF and document properties', fr: 'Suppression des EXIF et propriétés de document', de: 'Entfernung von EXIF- und Dokumenteigenschaften' },
       { en: 'Local-only processing', fr: 'Traitement exclusivement local', de: 'Ausschließlich lokale Verarbeitung' },
-      { en: 'Simple interface for non-technical users', fr: 'Interface simple pour utilisateurs non techniques', de: 'Einfache Oberfläche für nicht-technische Nutzer' },
     ],
     architecture: [
+      { en: 'Flutter + Dart application with Material 3 design system', fr: 'Application Flutter + Dart avec design system Material 3', de: 'Flutter-+-Dart-Anwendung mit Material-3-Designsystem' },
       { en: 'Python processing layer for image and document metadata', fr: 'Couche de traitement Python pour les métadonnées image et document', de: 'Python-Verarbeitungsschicht für Bild- und Dokumentmetadaten' },
-      { en: 'React interface', fr: 'Interface React', de: 'React-Oberfläche' },
-      { en: 'No upload step: files are handled on the local machine', fr: 'Aucun téléversement : les fichiers restent sur la machine', de: 'Kein Upload-Schritt: Dateien bleiben auf dem Rechner' },
+      { en: 'Android and iOS targets from one codebase', fr: 'Cibles Android et iOS depuis une seule base de code', de: 'Android- und iOS-Ziele aus einer Codebasis' },
+      { en: 'No upload step: files are handled on the local device', fr: "Aucun téléversement : les fichiers restent sur l'appareil", de: 'Kein Upload-Schritt: Dateien bleiben auf dem Gerät' },
     ],
     contribution: {
       en: 'Application design, metadata handling and interface.',

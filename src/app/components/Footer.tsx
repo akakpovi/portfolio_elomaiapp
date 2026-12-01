@@ -1,4 +1,4 @@
-import { Github, Mail, Cpu, ArrowUpRight, Globe } from 'lucide-react';
+import { Github, Mail, Cpu, ArrowUpRight, Globe, Linkedin } from 'lucide-react';
 import { useLang, i18n, tx, type Lang } from './i18n';
 import { SITE } from '../data/site';
 
@@ -158,14 +158,25 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={SITE.freelancer}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#platforms"
+                  onClick={scrollTo('#platforms')}
                   className="inline-flex items-center gap-2 text-[13px]"
                   style={{ color: '#6ee7b7', textDecoration: 'none' }}
                 >
                   <ArrowUpRight size={13} />
-                  {tx(i18n.freelancer.profile, lang)}
+                  {tx(i18n.platforms.short, lang)}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[13px]"
+                  style={{ color: '#94a3b8', textDecoration: 'none' }}
+                >
+                  <Linkedin size={13} style={{ color: '#67e8f9' }} />
+                  LinkedIn
                 </a>
               </li>
               <li>

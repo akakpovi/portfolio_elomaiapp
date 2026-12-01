@@ -231,7 +231,7 @@ export function Header() {
                 textDecoration: 'none',
               }}
             >
-              {tx(i18n.nav.freelancer, lang)} · {SITE.freelancerHandle}
+              {tx(i18n.nav.freelancer, lang)} · Upwork
               <ArrowUpRight size={15} />
             </a>
           </nav>

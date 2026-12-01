@@ -14,6 +14,7 @@ import { RAGSystem } from './components/RAGSystem';
 import { WhyLocal } from './components/WhyLocal';
 import { About } from './components/About';
 import { Freelancer } from './components/Freelancer';
+import { Platforms } from './components/Platforms';
 import { Blog } from './components/Blog';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -89,6 +90,9 @@ export default function App() {
 
           <Freelancer />
           <Divider color="rgba(6, 182, 212, 0.12)" />
+
+          <Platforms />
+          <Divider color="rgba(139, 92, 246, 0.12)" />
 
           <Blog />
           <Divider color="rgba(139, 92, 246, 0.15)" />

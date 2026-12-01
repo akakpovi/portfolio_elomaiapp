@@ -85,7 +85,7 @@ export function Hero() {
             {/* Availability badge */}
             <div className="flex flex-wrap items-center gap-2">
               <a
-                href={SITE.freelancer}
+                href={SITE.upwork}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px]"
@@ -106,13 +106,13 @@ export function Hero() {
               <span
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px]"
                 style={{
-                  background: 'rgba(139, 92, 246, 0.08)',
-                  border: '1px solid rgba(139, 92, 246, 0.25)',
-                  color: '#c4b5fd',
+                  background: 'rgba(6, 182, 212, 0.08)',
+                  border: '1px solid rgba(6, 182, 212, 0.25)',
+                  color: '#67e8f9',
                   fontFamily: 'JetBrains Mono, monospace',
                 }}
               >
-                {tx(i18n.hero.badge, lang)}
+                {SITE.positioning}
               </span>
             </div>
 
@@ -128,7 +128,7 @@ export function Hero() {
                 className="text-sm sm:text-base"
                 style={{ fontFamily: 'DM Sans, sans-serif', color: '#cbd5e1', fontWeight: 500 }}
               >
-                Elom Akakpovi — {tx(i18n.hero.role, lang)}
+                {SITE.fullName} — {tx(i18n.hero.role, lang)}
               </div>
             </div>
 
@@ -197,7 +197,7 @@ export function Hero() {
                 <ArrowRight size={15} />
               </button>
               <a
-                href={SITE.freelancer}
+                href={SITE.upwork}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200"

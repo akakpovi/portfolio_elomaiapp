@@ -117,7 +117,7 @@ export function About() {
                   EA
                 </span>
                 <div>
-                  <div className="text-[14px]" style={{ color: '#f1f5f9', fontWeight: 600 }}>{SITE.name}</div>
+                  <div className="text-[14px]" style={{ color: '#f1f5f9', fontWeight: 600 }}>{SITE.fullName}</div>
                   <div className="text-[11px]" style={{ color: '#a5b4fc', fontFamily: 'JetBrains Mono, monospace' }}>
                     {tx(i18n.hero.role, lang)}
                   </div>
@@ -154,7 +154,7 @@ export function About() {
                 {tx(i18n.freelancer.desc, lang)}
               </p>
               <a
-                href={SITE.freelancer}
+                href={SITE.upwork}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[12.5px] font-semibold"

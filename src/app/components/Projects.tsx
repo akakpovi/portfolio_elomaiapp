@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ExternalLink, Github, ArrowRight, X, ArrowUpRight, Layers } from 'lucide-react';
-import { useLang, i18n, tx } from './i18n';
+import { useLang, i18n, tx, type Lang } from './i18n';
 import { PROJECTS, type Project, type ProjectStatus } from '../data/projects';
 
 const STATUS_STYLE: Record<ProjectStatus, { bg: string; text: string; border: string }> = {
@@ -11,6 +11,18 @@ const STATUS_STYLE: Record<ProjectStatus, { bg: string; text: string; border: st
   academic: { bg: 'rgba(99, 102, 241, 0.12)', text: '#a5b4fc', border: 'rgba(99, 102, 241, 0.32)' },
   'open-source': { bg: 'rgba(20, 184, 166, 0.12)', text: '#5eead4', border: 'rgba(20, 184, 166, 0.32)' },
 };
+
+/**
+ * Alt text is either the verified description stored with the project or an
+ * explicit statement of what the picture is — a screenshot or an illustration.
+ * A screenshot is never presented as a mockup of features that do not exist.
+ */
+function projectImageAlt(project: Project, lang: Lang): string {
+  if (project.imageAlt) return tx(project.imageAlt, lang);
+  const kind =
+    project.imageKind === 'screenshot' ? i18n.projects.labels.screenshot : i18n.projects.labels.illustration;
+  return `${project.name} — ${tx(kind, lang)}`;
+}
 
 function StatusPill({ status }: { status: ProjectStatus }) {
   const { lang } = useLang();
@@ -132,20 +144,64 @@ export function Projects() {
                 style={{ background: `linear-gradient(140deg, ${project.accent}1f, rgba(8, 13, 30, 0.2) 70%)` }}
                 aria-label={`${tx(i18n.projects.viewProject, lang)}: ${project.name}`}
               >
-                <div className="h-[104px] flex items-center justify-between px-5 relative overflow-hidden">
+                <div className="relative h-[152px] sm:h-[168px] overflow-hidden">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={projectImageAlt(project, lang)}
+                      loading="lazy"
+                      decoding="async"
+                      width={1200}
+                      height={675}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        backgroundImage: `radial-gradient(circle at 82% 20%, ${project.accent}33, transparent 55%), repeating-linear-gradient(90deg, ${project.accent}10 0 1px, transparent 1px 26px)`,
+                      }}
+                    />
+                  )}
+
+                  {/* Scrim keeps the status and monogram readable over any image. */}
                   <div
-                    className="absolute inset-0 opacity-[0.5]"
+                    className="absolute inset-0"
                     style={{
-                      backgroundImage: `radial-gradient(circle at 82% 20%, ${project.accent}33, transparent 55%), repeating-linear-gradient(90deg, ${project.accent}10 0 1px, transparent 1px 26px)`,
+                      background:
+                        'linear-gradient(to top, rgba(6, 10, 24, 0.92) 0%, rgba(6, 10, 24, 0.35) 42%, rgba(6, 10, 24, 0.12) 100%)',
                     }}
                   />
-                  <span
-                    className="relative text-2xl tracking-[0.14em]"
-                    style={{ fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, color: project.accent }}
-                  >
-                    {project.monogram}
-                  </span>
-                  <StatusPill status={project.status} />
+                  <div
+                    className="absolute bottom-0 left-0 right-0 h-px"
+                    style={{ background: `linear-gradient(90deg, transparent, ${project.accent}80, transparent)` }}
+                  />
+
+                  <div className="absolute top-3 right-3">
+                    <StatusPill status={project.status} />
+                  </div>
+
+                  <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
+                    <span
+                      className="text-[11.5px] tracking-[0.2em]"
+                      style={{ fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, color: project.accent }}
+                    >
+                      {project.monogram}
+                    </span>
+                    <span
+                      className="px-1.5 py-0.5 rounded text-[9.5px] uppercase tracking-[0.08em]"
+                      style={{
+                        background: 'rgba(2, 8, 23, 0.72)',
+                        border: '1px solid rgba(148, 163, 184, 0.22)',
+                        color: '#94a3b8',
+                        fontFamily: 'JetBrains Mono, monospace',
+                      }}
+                    >
+                      {project.imageKind === 'screenshot'
+                        ? tx(i18n.projects.labels.screenshot, lang)
+                        : tx(i18n.projects.labels.illustration, lang)}
+                    </span>
+                  </div>
                 </div>
               </button>
 
@@ -328,6 +384,33 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
         </div>
 
         <div className="px-6 py-6 flex flex-col gap-6 flex-1 min-h-0 overflow-y-auto">
+          {project.image && (
+            <figure className="m-0 shrink-0 rounded-xl overflow-hidden" style={{ border: `1px solid ${project.accent}30` }}>
+              <img
+                src={project.image}
+                alt={projectImageAlt(project, lang)}
+                width={1200}
+                height={675}
+                loading="lazy"
+                decoding="async"
+                className="block w-full h-auto"
+              />
+              <figcaption
+                className="px-3 py-2 text-[10.5px] flex items-center gap-2"
+                style={{
+                  background: 'rgba(2, 8, 23, 0.75)',
+                  color: '#94a3b8',
+                  fontFamily: 'JetBrains Mono, monospace',
+                }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full" style={{ background: project.accent }} />
+                {project.imageKind === 'screenshot'
+                  ? tx(labels.screenshot, lang)
+                  : tx(labels.illustration, lang)}
+              </figcaption>
+            </figure>
+          )}
+
           <Block title={tx(labels.overview, lang)}>
             <p className="text-[14px] leading-relaxed" style={{ color: '#c3cede' }}>
               {tx(project.overview, lang)}

@@ -1,6 +1,15 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const FREELANCER = 'https://www.freelancer.com/u/eakakpovi656';
+const UPWORK = 'https://www.upwork.com/freelancers/~01c247712080d27302?mp_source=share';
+
+/** Registered profiles, exactly as supplied by the owner. */
+const PLATFORM_URLS = [
+  UPWORK,
+  'https://www.linkedin.com/in/ayi-elom-akakpovi-0441131b3',
+  'https://fr.fiverr.com/s/61XXaRw',
+  'https://www.freelance.de/myfreelance/index.php',
+  'https://www.malt.com/profile/ayielomakakpovi',
+];
 const LIVE_LINKS = ['https://appchat.elomaiapp.com/', 'https://app.elomaiapp.com/'];
 const PROJECT_SLUGS = [
   'aka-ia',
@@ -16,6 +25,7 @@ const PROJECT_SLUGS = [
 ];
 
 const SECTION_IDS = ['home', 'solutions', 'services', 'projects', 'technologies', 'about', 'blog', 'contact'];
+const ALL_SECTIONS = [...SECTION_IDS, 'platforms'];
 
 const HEADLINES = {
   en: 'Building Intelligent Software',
@@ -147,6 +157,47 @@ test.describe('projects', () => {
     }
   });
 
+  test('every project card shows a real image with descriptive alt text', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const images = page.locator('#projects article img');
+    await expect(images).toHaveCount(10);
+
+    // Project covers use native lazy loading, so they are only fetched once the
+    // grid is in view — the check must happen after that, not on a blank viewport.
+    await page.locator('#projects').scrollIntoViewIfNeeded();
+    await page.waitForFunction(
+      () =>
+        Array.from(document.querySelectorAll('#projects article img')).every(
+          img => (img as HTMLImageElement).complete,
+        ),
+      undefined,
+      { timeout: 20_000 },
+    );
+
+    const broken = await images.evaluateAll(
+      els => els.filter(el => (el as HTMLImageElement).naturalWidth === 0).length,
+    );
+    expect(broken, 'no project image may fail to load').toBe(0);
+
+    const alts = await images.evaluateAll(els => els.map(el => (el as HTMLImageElement).alt.trim()));
+    for (const alt of alts) expect(alt.length).toBeGreaterThan(10);
+
+    // Screenshots and conceptual illustrations must be distinguishable.
+    await expect(page.locator('#projects article').filter({ hasText: 'AKA IA' })).toContainText(
+      /Real application screenshot/i,
+    );
+    await expect(page.locator('#projects article').filter({ hasText: 'Presence' })).toContainText(
+      /Conceptual illustration/i,
+    );
+  });
+
+  test('project dialog shows the image with a caption', async ({ page }) => {
+    await page.goto('/#project-afro-haar', { waitUntil: 'domcontentloaded' });
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('figure img')).toBeVisible();
+    await expect(dialog.locator('figcaption')).toContainText(/Real application screenshot/i);
+  });
+
   test('supports project deep links', async ({ page }) => {
     await page.goto('/#project-presence', { waitUntil: 'domcontentloaded' });
     const dialog = page.getByRole('dialog');
@@ -163,11 +214,25 @@ test.describe('projects', () => {
 });
 
 test.describe('external links', () => {
-  test('every freelancer CTA points at the profile', async ({ page }) => {
+  test('every registered freelance platform is linked with its exact URL', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    const links = page.locator(`a[href="${FREELANCER}"]`);
+    const cards = page.locator('#platforms a[href^="http"]');
+    await expect(cards).toHaveCount(5);
+
+    for (const url of PLATFORM_URLS) {
+      const link = page.locator(`#platforms a[href="${url}"]`);
+      await expect(link, `missing platform link ${url}`).toHaveCount(1);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+      await expect(link).toHaveAttribute('aria-label', /View profile|Voir le profil|Profil ansehen/);
+    }
+  });
+
+  test('hiring CTAs point at Upwork', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const links = page.locator(`a[href="${UPWORK}"]`);
     const count = await links.count();
-    expect(count, 'freelancer links exist in nav, hero and section').toBeGreaterThanOrEqual(4);
+    expect(count, 'Upwork links exist in nav, hero, about, contact and platform cards').toBeGreaterThanOrEqual(4);
     for (let i = 0; i < count; i++) {
       await expect(links.nth(i)).toHaveAttribute('target', '_blank');
       await expect(links.nth(i)).toHaveAttribute('rel', /noopener/);
@@ -185,10 +250,11 @@ test.describe('external links', () => {
     const repos = hrefs.filter(h => h.includes('github.com') || h.includes('gitlab'));
     expect(repos).toContain('https://github.com/akakpovi/Meta_Clean');
     expect(repos).toContain('https://github.com/akakpovi/SaaS_Web_Application_digitale_presenz');
-    expect(repos).toContain('https://gitlab.rlp.net/iac-schulung-projekt/infrastructure-as-code-schulung');
-    // Dead links discovered during the audit must not be published.
+    // Private repositories must not be advertised as public code.
+    expect(hrefs.join(' ')).not.toContain('gitlab.rlp.net');
     expect(hrefs.join(' ')).not.toContain('Afro-Haar-App');
     expect(hrefs.join(' ')).not.toContain('rag_multimodal');
+    expect(hrefs.join(' ')).not.toContain('akakpovi/ai-platform');
   });
 
   test('no empty or placeholder hrefs remain', async ({ page }) => {
@@ -239,8 +305,7 @@ test.describe('contact', () => {
 test.describe('sections', () => {
   test('all main sections are present', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    const sections = ['home', 'solutions', 'services', 'projects', 'technologies', 'about', 'freelancer', 'blog', 'contact'];
-    for (const id of sections) {
+    for (const id of [...ALL_SECTIONS, 'freelancer']) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
     await expect(page.locator('#services article')).toHaveCount(6);
@@ -256,7 +321,8 @@ test.describe('sections', () => {
   test('footer links are real', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const footer = page.locator('footer');
-    await expect(footer.locator(`a[href="${FREELANCER}"]`)).toHaveCount(1);
+    await expect(footer.locator('a[href="#platforms"]')).toHaveCount(1);
+    await expect(footer.locator('a[href="https://www.linkedin.com/in/ayi-elom-akakpovi-0441131b3"]')).toHaveCount(1);
     await expect(footer.locator('a[href="https://github.com/akakpovi"]')).toHaveCount(1);
     await expect(footer.locator('a[href="mailto:ekakpovi656@gmail.com"]')).toHaveCount(1);
   });

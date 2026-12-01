@@ -38,7 +38,7 @@ export const i18n = {
     about: { fr: 'À propos', en: 'About', de: 'Über mich' },
     blog: { fr: 'Blog', en: 'Blog', de: 'Blog' },
     contact: { fr: 'Contact', en: 'Contact', de: 'Kontakt' },
-    freelancer: { fr: 'Freelancer', en: 'Freelancer', de: 'Freelancer' },
+    freelancer: { fr: 'Me recruter', en: 'Hire me', de: 'Beauftragen' },
   },
   hero: {
     brand: { fr: 'EL0M AI ENGINEER', en: 'EL0M AI ENGINEER', de: 'EL0M AI ENGINEER' },
@@ -68,7 +68,7 @@ export const i18n = {
       { fr: 'Cloud & DevOps', en: 'Cloud & DevOps', de: 'Cloud & DevOps' },
     ],
     cta1: { fr: 'Découvrir mes projets', en: 'Explore My Projects', de: 'Meine Projekte entdecken' },
-    cta2: { fr: 'Me recruter sur Freelancer', en: 'Hire Me on Freelancer', de: 'Auf Freelancer beauftragen' },
+    cta2: { fr: 'Me recruter sur Upwork', en: 'Hire Me on Upwork', de: 'Auf Upwork beauftragen' },
     cta3: { fr: 'Discuter de votre projet', en: 'Discuss Your Project', de: 'Projekt besprechen' },
     availability: { fr: 'Disponible pour missions freelance', en: 'Available for freelance projects', de: 'Verfügbar für Freelance-Projekte' },
     scrollHint: { fr: 'Défiler pour découvrir', en: 'Scroll to discover', de: 'Scrollen zum Entdecken' },
@@ -364,6 +364,8 @@ export const i18n = {
       contribution: { fr: 'Ma contribution', en: 'My contribution', de: 'Mein Beitrag' },
       status: { fr: 'Statut du projet', en: 'Project status', de: 'Projektstatus' },
       links: { fr: 'Liens', en: 'Links', de: 'Links' },
+      screenshot: { fr: 'Capture réelle de l’application', en: 'Real application screenshot', de: 'Echter Screenshot der Anwendung' },
+      illustration: { fr: 'Illustration conceptuelle', en: 'Conceptual illustration', de: 'Konzeptionelle Illustration' },
       note: { fr: 'À noter', en: 'Please note', de: 'Hinweis' },
     },
     statusLabels: {
@@ -388,8 +390,8 @@ export const i18n = {
       en: 'My goal is to deliver reliable, secure and scalable digital solutions adapted to each client’s needs.',
       de: 'Mein Ziel: zuverlässige, sichere und skalierbare digitale Lösungen, passend zu den Anforderungen jedes Kunden.',
     },
-    cta: { fr: 'Me recruter sur Freelancer.com', en: 'Hire Me on Freelancer.com', de: 'Auf Freelancer.com beauftragen' },
-    profile: { fr: 'Profil Freelancer', en: 'Freelancer profile', de: 'Freelancer-Profil' },
+    cta: { fr: 'Me recruter sur Upwork', en: 'Hire Me on Upwork', de: 'Auf Upwork beauftragen' },
+    profile: { fr: 'Profils freelance', en: 'Freelance profiles', de: 'Freelance-Profile' },
     bullets: [
       { fr: 'Développement full-stack (React, Python, Django, FastAPI)', en: 'Full-stack development (React, Python, Django, FastAPI)', de: 'Full-Stack-Entwicklung (React, Python, Django, FastAPI)' },
       { fr: 'Intégration IA et LLM dans des applications existantes', en: 'AI and LLM integration into existing applications', de: 'KI- und LLM-Integration in bestehende Anwendungen' },
@@ -401,19 +403,19 @@ export const i18n = {
     title: { fr: 'À propos — Ingénieur IA & Développeur Full-Stack', en: 'About Me — AI Engineer & Full-Stack Developer', de: 'Über mich — KI-Ingenieur & Full-Stack-Entwickler' },
     paragraphs: [
       {
-        fr: 'Je suis étudiant en Master d’informatique appliquée à la Hochschule Worms, en Allemagne, avec une expérience pratique en développement logiciel, intelligence artificielle, applications web et infrastructure IT.',
-        en: 'I am an Applied Computer Science Master’s student at Hochschule Worms, Germany, with practical experience in software development, artificial intelligence, web applications and IT infrastructure.',
-        de: 'Ich studiere Angewandte Informatik (Master) an der Hochschule Worms und bringe praktische Erfahrung in Softwareentwicklung, künstlicher Intelligenz, Webanwendungen und IT-Infrastruktur mit.',
+        fr: 'Je suis ingénieur IA et développeur full-stack, basé à Worms en Allemagne. Je conçois et livre des systèmes complets : applications web, pipelines RAG, agents IA et l’infrastructure Docker qui les fait tourner.',
+        en: 'I am an AI engineer and full-stack developer based in Worms, Germany. I design and ship complete systems: web applications, RAG pipelines, AI agents and the Docker infrastructure they run on.',
+        de: 'Ich bin KI-Ingenieur und Full-Stack-Entwickler mit Sitz in Worms. Ich konzipiere und liefere komplette Systeme: Webanwendungen, RAG-Pipelines, KI-Agenten und die Docker-Infrastruktur, auf der sie laufen.',
       },
       {
-        fr: 'Mon travail porte sur la conception de solutions logicielles intelligentes, l’intégration de modèles IA dans les applications et la construction d’infrastructures techniques fiables.',
-        en: 'My work focuses on designing and developing intelligent software solutions, integrating AI models into applications and building reliable technical infrastructures.',
-        de: 'Meine Arbeit konzentriert sich auf die Entwicklung intelligenter Softwarelösungen, die Integration von KI-Modellen in Anwendungen und den Aufbau zuverlässiger technischer Infrastrukturen.',
+        fr: 'Mon travail se situe à l’intersection du logiciel et de l’infrastructure : une API qui doit rester maintenable, un modèle qui doit citer ses sources, un conteneur qui doit redémarrer sans intervention. Je privilégie les solutions vérifiables, auto-hébergées quand les données sont sensibles, et documentées pour que l’équipe puisse les reprendre.',
+        en: 'My work sits where software meets infrastructure: an API that has to stay maintainable, a model that has to cite its sources, a container that has to restart without anyone watching. I favour verifiable solutions, self-hosted when the data is sensitive, and documented so the next person can take over.',
+        de: 'Meine Arbeit liegt dort, wo Software auf Infrastruktur trifft: eine API, die wartbar bleiben muss, ein Modell, das seine Quellen belegen muss, ein Container, der ohne Aufsicht neu startet. Ich bevorzuge nachprüfbare Lösungen, selbst gehostet, wenn die Daten sensibel sind, und dokumentiert, damit andere übernehmen können.',
       },
       {
-        fr: 'J’aime résoudre des problèmes techniques complexes et transformer des idées en produits numériques concrets.',
-        en: 'I enjoy solving complex technical problems and transforming ideas into practical digital products.',
-        de: 'Ich löse gern komplexe technische Probleme und verwandle Ideen in praktische digitale Produkte.',
+        fr: 'Je termine actuellement un Master en informatique appliquée à la Hochschule Worms. Auparavant, j’ai travaillé comme développeur logiciel et ingénieur IT au Burkina Faso — expérience qui explique pourquoi je livre aussi bien le code que l’environnement dans lequel il tourne.',
+        en: 'I am currently completing an M.Sc. in Applied Computer Science at Hochschule Worms. Before that I worked as a software developer and IT engineer in Burkina Faso — which is why I deliver both the code and the environment it runs in.',
+        de: 'Aktuell schließe ich meinen Master in Angewandter Informatik an der Hochschule Worms ab. Zuvor war ich als Softwareentwickler und IT-Ingenieur in Burkina Faso tätig — deshalb liefere ich sowohl den Code als auch die Umgebung, in der er läuft.',
       },
     ],
     focusTitle: { fr: 'Domaines d’intérêt', en: 'Areas of interest', de: 'Interessensgebiete' },
@@ -605,8 +607,12 @@ export const i18n = {
       en: 'Your data is only used to answer your request',
       de: 'Ihre Daten werden nur zur Beantwortung Ihrer Anfrage verwendet',
     },
-    freelancerHint: { fr: 'Vous préférez Freelancer.com ?', en: 'Prefer Freelancer.com?', de: 'Lieber über Freelancer.com?' },
-    freelancerCta: { fr: 'Voir mon profil', en: 'View my profile', de: 'Profil ansehen' },
+    freelancerHint: {
+      fr: 'Vous préférez passer par une plateforme freelance ?',
+      en: 'Prefer to work through a freelance platform?',
+      de: 'Lieber über eine Freelance-Plattform?',
+    },
+    freelancerCta: { fr: 'Voir les profils', en: 'See my profiles', de: 'Profile ansehen' },
     direct: { fr: 'Écrire directement', en: 'Write directly', de: 'Direkt schreiben' },
   },
   footer: {
@@ -634,5 +640,26 @@ export const i18n = {
       de: 'Softwareentwicklung, KI und Infrastruktur',
     },
     legal: { fr: 'Mentions légales', en: 'Legal notice', de: 'Impressum' },
+  },
+  platforms: {
+    badge: { fr: 'PROFILS FREELANCE', en: 'FREELANCE PROFILES', de: 'FREELANCE-PROFILE' },
+    short: { fr: 'Plateformes freelance', en: 'Freelance platforms', de: 'Freelance-Plattformen' },
+    title: {
+      fr: 'Retrouvez-moi sur les plateformes freelance',
+      en: 'Find me on freelance platforms',
+      de: 'Finden Sie mich auf Freelance-Plattformen',
+    },
+    subtitle: {
+      fr: 'Je travaille via les plateformes sur lesquelles je suis inscrit. Chaque lien mène directement à mon profil officiel.',
+      en: 'I work through the platforms I am registered on. Each link goes directly to my official profile.',
+      de: 'Ich arbeite über die Plattformen, bei denen ich registriert bin. Jeder Link führt direkt zu meinem offiziellen Profil.',
+    },
+    view: { fr: 'Voir le profil', en: 'View profile', de: 'Profil ansehen' },
+    opensNewTab: { fr: 'nouvel onglet', en: 'new tab', de: 'neuer Tab' },
+    disclaimer: {
+      fr: 'Profils externes — aucune note, aucun tarif et aucun statut de vérification n’est affiché ici.',
+      en: 'External profiles — no ratings, rates or verification badges are shown here.',
+      de: 'Externe Profile — hier werden keine Bewertungen, Preise oder Verifizierungs-Badges angezeigt.',
+    },
   },
 };
